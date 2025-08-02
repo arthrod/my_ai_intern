@@ -28,7 +28,7 @@ def elevenlabs_tts(text):
         "Content-Type": "application/json"
     }
     data = {"text": text}
-    r = requests.post(url, headers=headers, json=data)
+    r = requests.post(url, headers=headers, json=data, timeout=60)
     if r.ok:
         return r.json().get('audio_url')
     return None
